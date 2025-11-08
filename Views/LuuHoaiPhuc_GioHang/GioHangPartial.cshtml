@@ -1,0 +1,16 @@
+﻿@using LuuHoaiPhuc.SachOnline.Models
+
+@{
+    int tongSL = 0;
+    if (ViewBag.TongSoLuong != null)
+    {
+        tongSL = (int)ViewBag.TongSoLuong;
+    }
+}
+
+<li>
+    <a href="@Url.Action("GioHang", "LuuHoaiPhuc_GioHang")" style="color: white; font-size: 16px;">
+        <span class="glyphicon glyphicon-shopping-cart"></span>
+        Giỏ hàng (@tongSL)
+    </a>
+</li>

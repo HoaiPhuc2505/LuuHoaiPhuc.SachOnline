@@ -1,0 +1,25 @@
+﻿@using PagedList.Mvc;
+@model PagedList.PagedList < LuuHoaiPhuc.SachOnline.Models.SACH >
+@{
+    ViewBag.Title = "SearchPhanTrang";
+    Layout = "~/Views/Shared/LuuHoaiPhuc_Layout.cshtml";
+}
+
+<h2>TÌM KIẾM PHÂN TRANG</h2>
+
+@using (Html.BeginForm("SearchPhanTrang", "Search", FormMethod.Get))
+{
+    <p>
+        <input type="text" name="strSearch" value="@ViewBag.Search" />
+        <input type="submit" value="Tìm" />
+    </p>
+}
+<hr />
+
+@Html.Partial("KetQuaTimKiem_Partial", Model)
+
+<div class="text-center">
+    Trang @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber) / @Model.PageCount
+    @Html.PagedListPager(Model, page => Url.Action("SearchPhanTrang",
+        new { page, strSearch = ViewBag.Search }))
+</div>

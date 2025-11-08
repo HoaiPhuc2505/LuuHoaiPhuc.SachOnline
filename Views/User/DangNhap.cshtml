@@ -1,0 +1,50 @@
+﻿@model LuuHoaiPhuc.SachOnline.Models.KHACHHANG
+
+@{
+    ViewBag.Title = "DangNhap";
+    Layout = "~/Views/Shared/LuuHoaiPhuc_Layout.cshtml";
+}
+
+<style type="text/css">
+    td {
+        height: 40px;
+    }
+</style>
+
+<h4 style="color:red; text-align:center;">@ViewBag.ThongBao</h4>
+<h2 style="text-align:center;">ĐĂNG NHẬP</h2>
+
+<table align="center">
+    @using (Html.BeginForm("DangNhap", "User", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <tr>
+            <td>Tên đăng nhập: </td>
+            <td>
+                @Html.TextBox("TenDN", null, new { @class = "form-control" })
+                <span class="text-danger">@ViewData["Err1"]</span>
+            </td>
+        </tr>
+        <tr>
+            <td>Mật khẩu: </td>
+            <td>
+                @Html.Password("MatKhau", null, new { @class = "form-control" })
+                <span class="text-danger">@ViewData["Err2"]</span>
+            </td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>
+                <input type="checkbox" name="RememberMe" value="true" /> Ghi nhớ đăng nhập
+            </td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>
+                <input type="submit" value="Đăng nhập" class="btn btn-primary" />
+            </td>
+        </tr>
+    }
+</table>

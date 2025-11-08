@@ -1,0 +1,44 @@
+﻿@model IEnumerable<LuuHoaiPhuc.SachOnline.Models.NHAXUATBAN>
+
+@{
+    ViewBag.Title = "Danh sách Nhà xuất bản";
+    Layout = "~/Views/Shared/LuuHoaiPhuc_Layout.cshtml";
+}
+
+<h2>DANH SÁCH NHÀ XUẤT BẢN</h2>
+
+<p>
+    @Html.ActionLink("Tạo mới", "Create", null, new { @class = "btn btn-primary" })
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.TenNXB)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DiaChi)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DienThoai)
+            </th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.TenNXB)</td>
+                <td>@Html.DisplayFor(modelItem => item.DiaChi)</td>
+                <td>@Html.DisplayFor(modelItem => item.DienThoai)</td>
+                <td>
+                    @Html.ActionLink("Sửa", "Edit", new { id = item.MaNXB }) |
+                    @Html.ActionLink("Chi tiết", "Details", new { id = item.MaNXB }) |
+                    @Html.ActionLink("Xóa", "Delete", new { id = item.MaNXB })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,54 @@
+﻿@using LuuHoaiPhuc.SachOnline.Models
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Trang Quản Trị</title>
+
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <link href="~/Content/AdminStyle.css" rel="stylesheet" />
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <a class="navbar-brand" href="@Url.Action("Index", "Home", new { area = "LHP_Admin" })">
+                     <strong>Sách Online - Admin</strong>
+                </a>
+            </div>
+
+            <ul class="nav navbar-nav">
+                <li><a href="@Url.Action("Index", "Sach", new { area = "LHP_Admin" })"><span class="glyphicon glyphicon-book"></span> Quản lý Sách</a></li>
+                <li><a href="@Url.Action("Index", "ChuDe", new { area = "LHP_Admin" })"><span class="glyphicon glyphicon-list"></span> Quản lý Chủ đề</a></li>
+                <li><a href="@Url.Action("Index", "NhaXuatBan", new { area = "LHP_Admin" })"><span class="glyphicon glyphicon-home"></span> Quản lý NXB</a></li>
+            </ul>
+
+            <ul class="nav navbar-nav navbar-right">
+                @if (Session["Admin"] != null)
+                {
+                    var ad = (ADMIN)Session["Admin"];
+                    <li><a><span class="glyphicon glyphicon-user"></span> Xin chào, <b>@ad.HoTen</b></a></li>
+                    <li><a href="@Url.Action("Logout", "Home", new { area = "LHP_Admin" })"><span class="glyphicon glyphicon-log-out"></span> Đăng xuất</a></li>
+                }
+                else
+                {
+                    <li><a href="@Url.Action("Login", "Home", new { area = "LHP_Admin" })"><span class="glyphicon glyphicon-log-in"></span> Đăng nhập</a></li>
+                }
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container body-content" style="margin-top:70px">
+        @RenderBody()
+        <hr />
+        <footer class="text-center">
+            <p>&copy; @DateTime.Now.Year - Sách Online Admin</p>
+        </footer>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+</body>
+</html>

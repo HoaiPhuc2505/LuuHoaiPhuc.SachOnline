@@ -1,0 +1,96 @@
+﻿@model PagedList.IPagedList<LuuHoaiPhuc.SachOnline.Models.SACH>
+@using PagedList.Mvc;
+
+@{
+    ViewBag.Title = "Tìm kiếm, Sắp xếp và Phân trang";
+    Layout = "~/Views/Shared/LuuHoaiPhuc_Layout.cshtml";
+}
+
+<h2>TÌM KIẾM, SẮP XẾP VÀ PHÂN TRANG</h2>
+
+@* Form tìm kiếm cơ bản *@
+@using (Html.BeginForm("SearchPhanTrangSapXep", "Search", FormMethod.Get))
+{
+    <p style="margin: 25px 0;">
+        <input type="text" name="strSearch" value="@ViewBag.Search" placeholder="Nhập tên sách..." class="form-control" style="display: inline-block; width: 300px;" />
+        <button type="submit" class="btn btn-primary">
+            <span class="glyphicon glyphicon-search"></span> Tìm kiếm
+        </button>
+    </p>
+}
+
+<table class="table table-bordered table-striped">
+    <thead style="background-color: #f5f5f5;">
+        <tr>
+            <th>
+                @Html.ActionLink("Tên sách", "SearchPhanTrangSapXep",
+                    new
+                         {
+                        strSearch = ViewBag.Search,
+                        sortProperty = "TenSach",
+                        sortOrder = (ViewBag.SortProperty == "TenSach" ? ViewBag.SortOrder : "ascending")
+                    })
+            </th>
+            <th>
+                @Html.ActionLink("Ngày cập nhật", "SearchPhanTrangSapXep",
+                    new
+                         {
+                        strSearch = ViewBag.Search,
+                        sortProperty = "NgayCapNhat",
+                        sortOrder = (ViewBag.SortProperty == "NgayCapNhat" ? ViewBag.SortOrder : "ascending")
+                    })
+            </th>
+            <th>
+                @Html.ActionLink("Số lượng bán", "SearchPhanTrangSapXep",
+                    new
+                         {
+                        strSearch = ViewBag.Search,
+                        sortProperty = "SoLuongBan",
+                        sortOrder = (ViewBag.SortProperty == "SoLuongBan" ? ViewBag.SortOrder : "ascending")
+                    })
+            </th>
+            <th>
+                @Html.ActionLink("Giá bán", "SearchPhanTrangSapXep",
+                    new
+                         {
+                        strSearch = ViewBag.Search,
+                        sortProperty = "GiaBan",
+                        sortOrder = (ViewBag.SortProperty == "GiaBan" ? ViewBag.SortOrder : "ascending")
+                    })
+            </th>
+            <th>Chủ đề</th>
+            <th>Nhà xuất bản</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.TenSach</td>
+                <td>@string.Format("{0:dd/MM/yyyy}", item.NgayCapNhat)</td>
+                <td>@item.SoLuongBan</td>
+                <td>@string.Format("{0:N0} VNĐ", item.GiaBan)</td>
+                <td>@item.CHUDE.TenChuDe</td>
+                <td>@item.NHAXUATBAN.TenNXB</td>
+                <td>
+                    @Html.ActionLink("Chi tiết", "ChiTietSach", "SachOnline", new { id = item.MaSach },
+                                     new { @class = "btn btn-info btn-sm" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@* Phần phân trang (giữ nguyên) *@
+<div class="text-center">
+    Trang @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber) / @Model.PageNumber
+    @Html.PagedListPager(Model, page => Url.Action("SearchPhanTrangSapXep",
+        new
+        {
+            page,
+            strSearch = ViewBag.Search,
+            sortProperty = ViewBag.SortProperty,
+            sortOrder = ViewBag.SortOrder
+        }))
+</div>

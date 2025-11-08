@@ -1,0 +1,29 @@
+﻿@model PagedList.IPagedList<LuuHoaiPhuc.SachOnline.Models.SACH>
+@using PagedList.Mvc;
+
+@{
+    ViewBag.Title = "Tìm kiếm và Phân trang Tùy chọn";
+    Layout = "~/Views/Shared/LuuHoaiPhuc_Layout.cshtml";
+}
+
+<h2>TÌM KIẾM VÀ PHÂN TRANG TÙY CHỌN</h2>
+
+@using (Html.BeginForm("SearchPhanTrangTuyChon", "Search", FormMethod.Get))
+{
+    <p style="margin: 20px 0;">
+        <b>Chọn số sản phẩm mỗi trang: </b>
+        @Html.DropDownList("size", (List<SelectListItem>)ViewBag.size, new { @class = "form-control-sm" })
+
+        <input type="text" name="strSearch" value="@ViewBag.Search" placeholder="Nhập tên sách..." size="50" class="form-control-sm" />
+        <input type="submit" value="Tìm kiếm" class="btn btn-info" />
+    </p>
+}
+<hr />
+
+@Html.Partial("KetQuaTimKiem_Partial", Model)
+
+<div class="text-center">
+    Trang @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber) / @Model.PageCount
+    @Html.PagedListPager(Model, page => Url.Action("SearchPhanTrangTuyChon",
+        new { page, size = ViewBag.currentSize, strSearch = ViewBag.Search }))
+</div>

@@ -1,0 +1,133 @@
+﻿@model PagedList.IPagedList<LuuHoaiPhuc.SachOnline.Models.SACH>
+@using PagedList.Mvc;
+
+@{
+    ViewBag.Title = "Quản Lý Sách";
+    Layout = "~/Areas/LHP_Admin/Views/Shared/LHPhuc_LayoutAdmin.cshtml";
+}
+
+<style>
+    .menuTrang {
+        text-align: center;
+    }
+    .menuTrang .pagination {
+        display: inline-block;
+        padding-left: 0;
+        margin: 20px 0;
+        border-radius: 4px;
+    }
+
+        .menuTrang .pagination > li {
+            display: inline;
+        }
+
+            .menuTrang .pagination > li > a,
+            .menuTrang .pagination > li > span {
+                position: relative;
+                float: left;
+                padding: 6px 12px;
+                margin-left: -1px;
+                line-height: 1.42857143;
+                color: #337ab7;
+                text-decoration: none;
+                background-color: #fff;
+                border: 1px solid #ddd;
+            }
+
+        .menuTrang .pagination > .active > a,
+        .menuTrang .pagination > .active > span,
+        .menuTrang .pagination > .active > a:hover,
+        .menuTrang .pagination > .active > span:hover,
+        .menuTrang .pagination > .active > a:focus,
+        .menuTrang .pagination > .active > span:focus {
+            z-index: 3;
+            color: #fff;
+            cursor: default;
+            background-color: #337ab7;
+            border-color: #337ab7;
+        }
+</style>
+
+<h2>QUẢN LÝ SÁCH</h2>
+
+<p>
+    @Html.ActionLink("Thêm Mới", "Create", null, new { @class = "btn btn-success" })
+</p>
+<table class="table table-bordered table-striped">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.First().TenSach)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.First().GiaBan)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.First().MoTa)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.First().AnhBia)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.First().NgayCapNhat)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.First().SoLuongBan)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.First().CHUDE.TenChuDe)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.First().NHAXUATBAN.TenNXB)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.TenSach)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.GiaBan)
+            </td>
+            <td>
+                @* Rút gọn mô tả *@
+                @if (item.MoTa != null && item.MoTa.Length > 100)
+                {
+                    <span>@(item.MoTa.Substring(0, 100)) ...</span>
+                }
+                else
+                {
+                    <span>@item.MoTa</span>
+                }
+            </td>
+            <td>
+                <img src="~/Images/@item.AnhBia" width="100" />
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NgayCapNhat)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SoLuongBan)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CHUDE.TenChuDe)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NHAXUATBAN.TenNXB)
+            </td>
+            <td>
+                @Html.ActionLink("Sửa", "Edit", new { id = item.MaSach }, new { @class = "btn btn-warning btn-xs" })
+                @Html.ActionLink("Chi tiết", "Details", new { id = item.MaSach }, new { @class = "btn btn-info btn-xs" })
+                @Html.ActionLink("Xóa", "Delete", new { id = item.MaSach }, new { @class = "btn btn-danger btn-xs" })
+            </td>
+        </tr>
+    }
+
+</table>
+
+<div class="menuTrang">
+    Trang @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber) / @Model.PageCount
+    @Html.PagedListPager(Model, page => Url.Action("Index", new { page = page }))
+</div>

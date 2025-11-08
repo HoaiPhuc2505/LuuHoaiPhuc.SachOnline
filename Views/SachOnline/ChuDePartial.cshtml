@@ -1,0 +1,11 @@
+﻿@model IEnumerable<LuuHoaiPhuc.SachOnline.Models.CHUDE>
+
+<ul class="list-group">
+    <li class="list-group-item active" style="font-weight:bold; text-align:center">SÁCH THEO CHỦ ĐỀ</li>
+    @foreach (var cd in Model)
+    {
+        @Html.ActionLink(cd.TenChuDe, "SachTheoChuDe", "SachOnline",
+            new { id = cd.MaCD },
+            new { @class = "list-group-item" })
+    }
+</ul>

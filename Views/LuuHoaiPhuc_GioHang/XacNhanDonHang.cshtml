@@ -1,0 +1,15 @@
+﻿@{
+    ViewBag.Title = "Xác nhận đơn hàng";
+    Layout = "~/Views/Shared/LuuHoaiPhuc_Layout.cshtml";
+}
+
+<div class="container" style="padding-top: 50px; padding-bottom: 50px;">
+    <div class="alert alert-success text-center">
+        <span class="glyphicon glyphicon-ok-sign" style="font-size: 50px;"></span>
+        <h2>Đặt hàng thành công!</h2>
+        <p>Cảm ơn bạn đã mua sắm tại Sách Online. Đơn hàng của bạn đã được ghi nhận và đang được xử lý.</p>
+        <p style="margin-top: 20px;">
+            @Html.ActionLink("Tiếp tục mua sắm", "Index", "SachOnline", null, new { @class = "btn btn-primary" })
+        </p>
+    </div>
+</div>

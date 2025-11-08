@@ -1,0 +1,74 @@
+﻿@model List<LuuHoaiPhuc.SachOnline.Models.GioHang>
+
+@{
+    ViewBag.Title = "Thông tin Giỏ Hàng";
+    Layout = "~/Views/Shared/LuuHoaiPhuc_Layout.cshtml";
+}
+
+<h2 style="text-align:center">THÔNG TIN GIỎ HÀNG</h2>
+
+@if (Model.Count > 0)
+{
+    <table class="table table-bordered table-hover">
+        <thead>
+            <tr style="background-color: #f5f5f5; font-weight: bold;">
+                <th>Mã sách</th>
+                <th>Tên sách</th>
+                <th>Ảnh bìa</th>
+                <th style="width: 150px;">Số lượng</th>
+                <th>Đơn giá</th>
+                <th>Thành tiền</th>
+                <th style="width: 100px;"></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.iMaSach</td>
+                    <td>@item.sTenSach</td>
+                    <td><img src="~/Images/@item.sAnhBia" width="100" /></td>
+                    <td>
+                        @using (Html.BeginForm("CapNhatGioHang", "LuuHoaiPhuc_GioHang", new { @ms = item.iMaSach }))
+                        {
+                            <div class="input-group">
+                                <input type="number" min="1" name="txtSoLuong" value="@item.iSoLuong" class="form-control" />
+                                <span class="input-group-btn">
+                                    <input type="submit" value="Cập nhật" class="btn btn-success" />
+                                </span>
+                            </div>
+                        }
+                    </td>
+                    <td>@string.Format("{0:N0}", item.dDonGia)</td>
+                    <td>@string.Format("{0:N0}", item.dThanhTien)</td>
+                    <td class="text-center">
+                        @Html.ActionLink("Xóa", "XoaSPKhoiGio", new { @ms = item.iMaSach }, new { @class = "btn btn-sm btn-danger" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr style="font-weight:bold; color:red; text-align:right;">
+                <td colspan="4">Tổng số lượng: @ViewBag.TongSoLuong</td>
+                <td colspan="3">Tổng tiền: @string.Format("{0:N0}", ViewBag.TongTien) VNĐ</td>
+            </tr>
+            <tr style="font-weight:bold; color:blue; text-align:right;">
+                <td colspan="7">
+                    @Html.ActionLink("Xóa toàn bộ giỏ hàng", "XoaGioHang")
+                </td>
+            </tr>
+            <tr style="font-weight:bold; text-align:right;">
+                <td colspan="7">
+                    @Html.ActionLink("ĐẶT HÀNG", "DatHang", null, new { @class = "btn btn-lg btn-primary" })
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+}
+else
+{
+    <div class="alert alert-info" style="text-align:center;">
+        <h3>Giỏ hàng của bạn đang trống.</h3>
+        @Html.ActionLink("Quay về trang chủ", "Index", "SachOnline")
+    </div>
+}

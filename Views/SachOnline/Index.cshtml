@@ -1,0 +1,165 @@
+﻿@model IPagedList<LuuHoaiPhuc.SachOnline.Models.SACH>
+@using PagedList.Mvc;
+@using PagedList;
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/LuuHoaiPhuc_Layout.cshtml";
+}
+
+<style type="text/css">
+    .imgbook {
+        transition: all 0.5s ease-in;   
+        height: 250px;
+        object-fit: cover;
+        margin: auto;
+    }
+
+        .imgbook:hover {
+            transform: scale(1.1);
+            cursor: pointer;
+            z-index: 10;
+        }
+
+    .thumbnail {
+        min-height: 420px;
+    }
+
+    .caption h4 {
+        height: 70px;
+        overflow: hidden;
+    }
+
+    .imgsachbannhieu {
+        width: 100px;
+        transition: transform 0.4s ease-in-out;
+        display: block;
+        margin: auto;
+    }
+
+        .imgsachbannhieu:hover {
+            transform: scale(1.2);
+            cursor: pointer;
+            z-index: 10;
+        }
+
+    .imgbook {
+        transition: all 0.5s ease-in;
+        height: 250px;
+        object-fit: cover;
+        margin: auto;
+    }
+
+        .imgbook:hover {
+            transform: scale(1.1);
+            cursor: pointer;
+            z-index: 10;
+        }
+
+    .thumbnail {
+        min-height: 420px;
+    }
+
+    .caption h4 {
+        height: 70px;
+        overflow: hidden;
+    }
+    /* Thêm CSS cho PagedList (từ file PDF) */
+    .menuTrang .pagination {
+        display: inline-block;
+        padding-left: 0;
+        margin: 20px 0;
+        border-radius: 4px;
+    }
+
+        .menuTrang .pagination > li {
+            display: inline;
+        }
+
+            .menuTrang .pagination > li > a,
+            .menuTrang .pagination > li > span {
+                position: relative;
+                float: left;
+                padding: 6px 12px;
+                margin-left: -1px;
+                line-height: 1.42857143;
+                color: #337ab7;
+                text-decoration: none;
+                background-color: #fff;
+                border: 1px solid #ddd;
+            }
+
+        .menuTrang .pagination > .active > a,
+        .menuTrang .pagination > .active > span,
+        .menuTrang .pagination > .active > a:hover,
+        .menuTrang .pagination > .active > span:hover,
+        .menuTrang .pagination > .active > a:focus,
+        .menuTrang .pagination > .active > span:focus {
+            z-index: 3;
+            color: #fff;
+            cursor: default;
+            background-color: #337ab7;
+            border-color: #337ab7;
+        }
+</style>
+
+<h2> Trang Chủ - Lưu Hoài Phúc</h2>
+
+<div class="text-center">
+    <img src="~/Images/aben.jpg"
+         alt="Ảnh cá nhân"
+         class="img-responsive img-thumbnail"
+         style="max-width:300px; margin-bottom:20px;" />
+</div>
+
+<h2 class="text-center">SÁCH MỚI</h2>
+<hr />
+
+<div class="row text-center">
+    @foreach (var sach in Model)
+    {
+        <div class="col-sm-4 col-md-4 col-lg-4 col-xs-6">
+            <div class="thumbnail">
+                <a href="@Url.Action("ChiTietSach", "SachOnline", new { id = sach.MaSach })">
+                    <img src="~/Images/@sach.AnhBia"
+                         alt="@sach.TenSach"
+                         class="img-responsive img-rounded imgbook" />
+                </a>
+
+                <div class="caption">
+                    <h4>
+                        <a href="@Url.Action("ChiTietSach", "SachOnline", new { id = sach.MaSach })">
+                            @sach.TenSach
+                        </a>
+                    </h4>
+                    <p>
+                        @Html.ActionLink("Thêm vào giỏ", "ThemGioHang", "LuuHoaiPhuc_GioHang",
+                            new
+                                 {
+                                ms = sach.MaSach,
+                                url = Request.Url.ToString()
+                            },
+                            new
+                                 {
+                                @class = "btn btn-primary btn-sm"
+                            })
+                    </p>
+                </div>
+            </div>
+        </div>
+    }
+
+</div>
+<div class="row">
+    <div class="col-md-12 text-center">
+        <div class="menuTrang">
+            @Html.PagedListPager(Model,
+                page => Url.Action("Index", new { page = page }),
+                new PagedListRenderOptions
+                {
+                    LiElementClasses = new string[] { "page-item" },
+
+                })
+        </div>
+    </div>
+</div>
+

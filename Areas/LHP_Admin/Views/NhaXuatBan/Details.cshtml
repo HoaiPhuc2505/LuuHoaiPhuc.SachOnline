@@ -1,0 +1,22 @@
+﻿@model LuuHoaiPhuc.SachOnline.Models.NHAXUATBAN
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/LuuHoaiPhuc_Layout.cshtml";
+}
+
+<h2>CHI TIẾT NHÀ XUẤT BẢN</h2>
+
+<div class="panel panel-default">
+    <div class="panel-heading">
+        <h3 class="panel-title">@Model.TenNXB</h3>
+    </div>
+    <div class="panel-body">
+        <p><strong>Địa chỉ:</strong> @Model.DiaChi</p>
+        <p><strong>Điện thoại:</strong> @Model.DienThoai</p>
+    </div>
+</div>              
+<p>
+    @Html.ActionLink("Quay lại danh sách", "Index", "NhaXuatBan", new { area = "LHP_Admin" }, new { @class = "btn btn-default" })
+</p>
+

@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <title>LUU HOAI PHUC</title>
+
+    <style type="text/css">
+        .imgbook {
+            transition: all 0.5s ease-in-out;
+            max-width: 100%;
+        }
+
+            .imgbook:hover {
+                transform: scale(1.1);
+            }
+
+        .imgsachbannhieu {
+            width: 100px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-inverse">
+        <div class="container-fluid">
+            <!-- Logo và nút thu gọn -->
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar1" aria-expanded="false">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="@Url.Action("Index", "SachOnline")">SÁCH ONLINE</a>
+            </div>
+
+            <div class="collapse navbar-collapse" id="navbar1">
+                <ul class="nav navbar-nav">
+                    <li class="active"><a href="@Url.Action("Index","SachOnline")">TRANG CHỦ</a></li>
+                    <li><a href="#">GIỚI THIỆU</a></li>
+                    <li><a href="#">LIÊN HỆ</a></li>
+                </ul>
+
+                <ul class="nav navbar-nav navbar-right">
+                    @Html.Action("LoginLogout", "SachOnline")
+                    @Html.Action("GioHangPartial", "LuuHoaiPhuc_GioHang")
+                </ul>
+
+                <form class="navbar-form navbar-right" role="search" action="@Url.Action("TimKiem","SachOnline")" method="get">
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Tìm kiếm..." name="data">
+                    </div>
+                    <button type="submit" class="btn btn-default">Tìm</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    @Html.Action("SliderPartial", "SachOnline", new { area = "" })
+    <hr>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-md-3 col-sm-3 col-xs-12">
+                @Html.Action("ChuDePartial", "SachOnline", new { area = "" })
+                <br />
+                @Html.Action("NhaXuatBanPartial", "SachOnline", new { area = "" })
+            </div>
+
+            <div class="col-lg-9 col-md-9 col-sm-9 col-xs-12">
+                @RenderBody()
+            </div>
+        </div>
+        <hr>
+    </div>
+
+    @Html.Action("SachBanNhieuPartial", "SachOnline", new { area = "" })
+    @Html.Action("FooterPartial", "SachOnline", new { area = "" })
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

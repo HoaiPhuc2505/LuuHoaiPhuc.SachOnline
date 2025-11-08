@@ -1,0 +1,35 @@
+﻿@using LuuHoaiPhuc.SachOnline.Models
+@{
+    
+    KHACHHANG kh = Session["TaiKhoan"] as KHACHHANG;
+}
+
+
+@if (kh == null)
+{
+    <li>
+        <a href="@Url.Action("DangKy", "User")" title="Đăng ký">
+            <span class="glyphicon glyphicon-user"></span> Đăng ký
+        </a>
+    </li>
+    <li>
+        <a href="@Url.Action("DangNhap", "User", new { url = Request.Url.ToString() })" title="Đăng nhập">
+            <span class="glyphicon glyphicon-log-in"></span> Đăng nhập
+        </a>
+    </li>
+}
+else
+{
+    // Khi đã đăng nhập
+    <li class="dropdown">
+        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+            <span class="glyphicon glyphicon-user"></span>
+            Xin chào: <strong>@kh.HoTen</strong> <span class="caret"></span>
+        </a>
+        <ul class="dropdown-menu">
+            <li><a href="@Url.Action("ThongTinKH", "User")">Hồ sơ</a></li>
+            <li role="separator" class="divider"></li>
+            <li><a href="@Url.Action("DangXuat", "User")"><span class="glyphicon glyphicon-log-out"></span> Đăng xuất</a></li>
+        </ul>
+    </li>
+}

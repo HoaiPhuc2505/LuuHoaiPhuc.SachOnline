@@ -1,0 +1,82 @@
+﻿@model List<LuuHoaiPhuc.SachOnline.Models.GioHang>
+
+@{
+    ViewBag.Title = "Xác nhận Đặt Hàng";
+    Layout = "~/Views/Shared/LuuHoaiPhuc_Layout.cshtml";
+}
+
+<h2 style="text-align:center">THÔNG TIN ĐƠN HÀNG</h2>
+
+@* Bảng 1: Hiển thị sản phẩm trong giỏ (nằm ngoài form) *@
+<h4>Sản phẩm trong giỏ:</h4>
+<table class="table table-bordered">
+    <thead>
+        <tr style="font-weight:bold;">
+            <td>Mã Sách</td>
+            <td>Tên Sách</td>
+            <td>Ảnh Bìa</td>
+            <td>Số Lượng</td>
+            <td>Đơn Giá</td>
+            <td>Thành Tiền</td>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.iMaSach</td>
+                <td>@item.sTenSach</td>
+                <td><img src="~/Images/@item.sAnhBia" width="100" /></td>
+                <td>@item.iSoLuong</td>
+                <td>@string.Format("{0:N0}", item.dDonGia)</td>
+                <td>@string.Format("{0:N0}", item.dThanhTien)</td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr style="font-weight:bold; color:red; text-align:right;">
+            <td colspan="3">Tổng số lượng: @ViewBag.TongSoLuong</td>
+            <td colspan="3">Tổng tiền: @string.Format("{0:N0}", ViewBag.TongTien) VNĐ</td>
+        </tr>
+    </tfoot>
+</table>
+
+@* Bắt đầu Form ở đây *@
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <h3 style="text-align:center">THÔNG TIN KHÁCH HÀNG</h3>
+
+    LuuHoaiPhuc.SachOnline.Models.KHACHHANG kh = Session["TaiKhoan"] as LuuHoaiPhuc.SachOnline.Models.KHACHHANG;
+
+    <table class="table table-striped">
+        <tr>
+            <td>Họ tên khách hàng:</td>
+            <td><b>@kh.HoTen</b></td>
+        </tr>
+        <tr>
+            <td>Địa chỉ:</td>
+            <td><b>@kh.DiaChi</b></td>
+        </tr>
+        <tr>
+            <td>Điện thoại:</td>
+            <td><b>@kh.DienThoai</b></td>
+        </tr>
+        <tr>
+            <td>Ngày đặt:</td>
+            <td><b>@DateTime.Now.ToString("dd/MM/yyyy")</b></td>
+        </tr>
+        <tr>
+            <td><label for="NgayGiao">Ngày giao hàng:</label></td>
+            <td>
+                <input type="date" name="NgayGiao" class="form-control" required />
+                <span class="text-danger">@ViewBag.ErrorGiaoHang</span>
+            </td>
+        </tr>
+    </table>
+
+    <div style="text-align:center">
+        <input type="submit" value="XÁC NHẬN VÀ ĐẶT HÀNG" class="btn btn-success btn-lg" />
+    </div>
+}

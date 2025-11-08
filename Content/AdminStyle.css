@@ -1,0 +1,163 @@
+﻿body {
+    margin: 0;
+    padding: 0;
+}
+
+.body-content {
+    padding: 20px;
+}
+
+footer {
+    margin-top: 30px;
+    text-align: center;
+    color: #555;
+    font-size: 14px;
+}
+
+.navbar {
+    border-radius: 0;
+    font-size: 15px;
+    margin-bottom: 0;
+}
+
+/* Thanh menu nền đỏ */
+.navbar-inverse {
+    background-color: #d9534f;
+    border-color: #d43f3a;
+}
+
+    /* Logo bên trái */
+    .navbar-inverse .navbar-brand {
+        color: #fff;
+        font-weight: bold;
+        font-size: 18px;
+        text-decoration: none;
+    }
+
+        .navbar-inverse .navbar-brand:hover,
+        .navbar-inverse .navbar-brand:focus {
+            color: #fff;
+        }
+
+    /* Menu trái (ngang hàng, không gạch chân) */
+    .navbar-inverse .navbar-nav {
+        display: flex;
+        align-items: center;
+        flex-direction: row;
+        margin: 0;
+        padding-left: 15px;
+    }
+
+        .navbar-inverse .navbar-nav > li {
+            display: inline-block;
+        }
+
+            .navbar-inverse .navbar-nav > li > a {
+                color: #fff;
+                font-weight: 500;
+                padding: 15px 20px;
+                display: inline-block;
+                text-decoration: none; /* bỏ gạch chân */
+                transition: background-color 0.2s ease;
+            }
+
+                .navbar-inverse .navbar-nav > li > a:hover {
+                    background-color: #c9302c;
+                    color: #fff;
+                    text-decoration: none; /* giữ bỏ gạch chân khi hover */
+                }
+
+/* Menu phải (đăng nhập / đăng xuất) */
+.navbar-nav.navbar-right {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    margin-right: 10px;
+}
+
+    .navbar-nav.navbar-right > li > a {
+        color: #fff;
+        padding: 15px 20px;
+        text-decoration: none;
+    }
+
+        .navbar-nav.navbar-right > li > a:hover {
+            background-color: #c9302c;
+            text-decoration: none;
+        }
+
+        /* Giữ cho “Xin chào, Admin” nằm ngang */
+        .navbar-nav.navbar-right > li > a span {
+            margin-right: 5px;
+        }
+
+/* Cố định thanh navbar trên cùng */
+.navbar-fixed-top {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+/* Phần nội dung cách menu ra một chút */
+.container.body-content {
+    margin-top: 70px;
+}
+
+/* Bảng dữ liệu */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    table th {
+        background-color: #f2f2f2;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    table th, table td {
+        border: 1px solid #ddd;
+        padding: 8px;
+    }
+
+/* Nút */
+.btn {
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background-color: #d9534f;
+    border-color: #d43f3a;
+}
+
+    .btn-primary:hover {
+        background-color: #c9302c;
+        border-color: #ac2925;
+    }
+
+/* Input và label */
+.form-control {
+    border-radius: 4px;
+    box-shadow: none;
+}
+
+label {
+    font-weight: 500;
+}
+
+/* Responsive cho màn hình nhỏ */
+@media (max-width: 768px) {
+    .navbar-inverse .navbar-nav,
+    .navbar-nav.navbar-right {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+        .navbar-inverse .navbar-nav > li > a,
+        .navbar-nav.navbar-right > li > a {
+            width: 100%;
+            padding: 10px;
+        }
+}

@@ -1,0 +1,68 @@
+﻿@model LuuHoaiPhuc.SachOnline.Models.SACH
+
+@{
+    ViewBag.Title = Model.TenSach;
+    Layout = "~/Views/Shared/LuuHoaiPhuc_Layout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <img src="~/Images/@Model.AnhBia" alt="@Model.TenSach" class="img-responsive img-rounded" />
+    </div>
+
+    <div class="col-md-8">
+        <h3 class="book-title">@Model.TenSach</h3>
+        <hr />
+        <div class="book-description">
+            <p>
+                @* Use Html.Raw to render line breaks correctly from the database *@
+                @Html.Raw(Model.MoTa?.Replace("\n", "<br />"))
+            </p>
+        </div>
+        <div class="book-meta">
+            <p><strong>Ngày cập nhật:</strong> @Html.FormatValue(Model.NgayCapNhat, "{0:dd/MM/yyyy}")</p>
+            <p class="price"><strong>Giá bán:</strong> <span>@Html.FormatValue(Model.GiaBan, "{0:#,##0} VNĐ")</span></p>
+        </div>
+        <div class="add-to-cart-btn">
+            @Html.ActionLink("Thêm vào giỏ", "ThemGioHang", "LuuHoaiPhuc_GioHang",
+                new
+                     {
+                    ms = Model.MaSach,
+                    url = Request.Url.ToString()
+                },
+                new
+                     {
+                    @class = "btn btn-danger btn-lg"
+                })
+        </div>
+    </div>
+</div>
+
+<style>
+    .book-title {
+        color: red; 
+        font-weight: bold;
+        font-size: 24px; 
+    }
+
+    .book-description {
+        text-align: justify;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    .book-meta {
+        text-align: right;
+    }
+
+    .price span {
+        font-size: 20px;
+        font-weight: bold;
+        color: blue;
+    }
+
+    .add-to-cart-btn {
+        text-align: right;
+        margin-top: 15px;
+    }
+</style>

@@ -1,0 +1,23 @@
+﻿@model IEnumerable<LuuHoaiPhuc.SachOnline.Models.SACH>
+
+@{
+    ViewBag.Title = "Tìm kiếm theo Chủ đề";
+    Layout = "~/Views/Shared/LuuHoaiPhuc_Layout.cshtml";
+}
+
+<h2 class="text-center">TÌM KIẾM SÁCH THEO CHỦ ĐỀ</h2>
+
+@using (Html.BeginForm("SearchTheoChuDe", "Search", FormMethod.Get, new { @class = "form-inline text-center", @style = "margin: 25px 0;" }))
+{
+    <div class="form-group" style="margin-right:10px;">
+        @Html.DropDownList("id", (SelectList)ViewBag.ChuDe, "Tất cả chủ đề", new { @class = "form-control" })
+    </div>
+    <div class="form-group" style="margin-right:10px;">
+        @Html.TextBox("strSearch", (string)ViewBag.Search, new { @class = "form-control", @placeholder = "Nhập tên sách", @style = "width: 250px;" })
+    </div>
+    <button type="submit" class="btn btn-primary">
+        <span class="glyphicon glyphicon-search"></span> Tìm kiếm
+    </button>
+}
+
+@Html.Partial("KetQuaTimKiem_Partial", Model)

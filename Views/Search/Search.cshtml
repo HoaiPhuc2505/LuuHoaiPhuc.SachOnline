@@ -1,0 +1,16 @@
+﻿@model IEnumerable<LuuHoaiPhuc.SachOnline.Models.SACH>
+
+@{
+    ViewBag.Title = "Kết quả tìm kiếm";
+    Layout = "~/Views/Shared/LuuHoaiPhuc_Layout.cshtml";
+}
+
+@using (Html.BeginForm("Search", "Search", FormMethod.Get))
+{
+    <p style="margin: 20px 0;">
+        <input type="text" name="strSearch" value="@ViewBag.Search" placeholder="Nhập tên sách...." size="100" />
+        <input type="submit" value="Tìm kiếm" class="btn btn-info" />
+    </p>
+}
+<hr />
+@Html.Partial("KetQuaTimKiem_Partial", Model)

@@ -1,0 +1,57 @@
+﻿@model IEnumerable<LuuHoaiPhuc.SachOnline.Models.SACH>
+
+@if (!string.IsNullOrEmpty(ViewBag.Search))
+{
+    <h3 style="text-align:center; color:red;">KẾT QUẢ TÌM KIẾM</h3>
+    <h4><b>Từ khóa tìm kiếm: "@ViewBag.Search"</b></h4>
+}
+
+@if (ViewBag.Notice != null)
+{
+    <div class="alert alert-warning text-center">@ViewBag.Notice</div>
+}
+else if (Model != null && Model.Any())
+{
+    if (ViewBag.Count != null)
+    {
+        <h5><b>Tìm thấy @ViewBag.Count kết quả.</b></h5>
+    }
+    <table class="table table-bordered table-striped">
+        <thead style="background-color: #f5f5f5;">
+            <tr>
+                <th>Tên sách</th>
+                <th>Ảnh bìa</th>
+                <th style="width: 30%;">Mô tả</th>
+                <th>Giá bán</th>
+                <th>Số lượng bán</th>
+                <th>Chủ đề</th>
+                <th>Nhà xuất bản</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.TenSach</td>
+                    <td>
+                        <img src="@Url.Content("~/Images/" + item.AnhBia)" alt="@item.TenSach"
+                             style="width:80px; height:auto;" />
+                    </td>
+                    <td style="max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"
+                        title="@item.MoTa">
+                        @item.MoTa
+                    </td>
+                    <td>@string.Format("{0:N0} VNĐ", item.GiaBan)</td>
+                    <td>@item.SoLuongBan</td>
+                    <td>@item.CHUDE.TenChuDe</td>
+                    <td>@item.NHAXUATBAN.TenNXB</td>
+                    <td>
+                        @Html.ActionLink("Chi tiết", "ChiTietSach", "SachOnline", new { id = item.MaSach },
+                                         new { @class = "btn btn-info btn-sm" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
